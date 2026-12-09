@@ -3,11 +3,11 @@ steps:
     args:
       - 'build'
       - '-t'
-      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/lab5-repo/hello-app:$COMMIT_SHA'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/lab5-sandeep/hello-app:$COMMIT_SHA'
       - '.'
 
 images:
-  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/lab5-repo/hello-app:$COMMIT_SHA'
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/lab5-sandeep/hello-app:$COMMIT_SHA'
 
 options:
   logging: CLOUD_LOGGING_ONLY
