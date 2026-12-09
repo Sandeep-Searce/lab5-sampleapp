@@ -1,12 +1,11 @@
-import os
-import urllib3
-from flask import Flask
+FROM python:3.12-slim
+WORKDIR /app
 
-app = Flask(__name__)
+COPY wheels/ /tmp/wheels/
+RUN pip install --no-cache-dir --no-index --find-links=/tmp/wheels urllib3==1.26.11
 
-@app.route("/")
-def hello():
-    return f"Hello from Lab 5! urllib3 {urllib3.__version__} (from Assured OSS)"
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
 
-if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 8080)))
+COPY app.py .
+CMD ["python", "app.py"]
