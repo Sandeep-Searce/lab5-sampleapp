@@ -1,5 +1,22 @@
 steps:
-  - name: 'gcr.io/cloud-builders/docker'
+  - id: get-token
+    name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: bash
+    args: ['-c', 'gcloud auth print-access-token > /workspace/token.txt']
+
+  - id: fetch-assured-oss
+    name: 'python:3.12-slim'
+    entrypoint: bash
+    args:
+      - -c
+      - |
+        TOKEN=$$(cat /workspace/token.txt)
+        mkdir -p /workspace/wheels
+        pip download urllib3==1.26.11 --no-deps -d /workspace/wheels \
+          --index-url "https://oauth2accesstoken:$${TOKEN}@us-python.pkg.dev/$PROJECT_ID/aoss-python/simple/"
+
+  - id: build
+    name: 'gcr.io/cloud-builders/docker'
     args:
       - 'build'
       - '-t'
